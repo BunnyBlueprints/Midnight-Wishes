@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Midnight Wish logo">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#351e68" />
+      <stop offset="100%" stop-color="#140c29" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="55%" stop-color="#f6c453" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)" />
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="none" stroke="rgba(246,196,83,0.35)" stroke-width="2.5" />
+  <path
+    d="M64 20 L74 52 L106 64 L74 76 L64 108 L54 76 L22 64 L54 52 Z"
+    fill="url(#gold)"
+  />
+  <circle cx="94" cy="34" r="6" fill="#f472b6" />
+  <circle cx="34" cy="92" r="4.5" fill="#c084fc" />
+</svg>

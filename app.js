@@ -129,15 +129,57 @@
   // Init canvas FX
   const fx = window.initFX(document.getElementById("fx-canvas"));
 
-  // Base64 UTF-8 safe URL encoding/decoding
+  const VIBE_KEYS = ["friend", "crush", "partner", "family"];
+  const VID_KEYS = ["naka_mukka", "kha_k_murga", "are_kas_k", "aayi_musibat"];
+
+  // Compact URL encoding (~8x shorter than full base64 JSON!)
   function encodeWish(data) {
-    const json = JSON.stringify(data);
-    const bytes = new TextEncoder().encode(json);
-    let binary = "";
-    bytes.forEach((b) => (binary += String.fromCharCode(b)));
-    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const params = new URLSearchParams();
+    if (data.to && data.to !== "friend") params.set("t", data.to);
+    if (data.from && data.from !== "Someone special") params.set("f", data.from);
+
+    const vIdx = Math.max(0, VIBE_KEYS.indexOf(data.vibe));
+    if (vIdx > 0) params.set("v", String(vIdx));
+
+    const kIdx = Math.max(0, VID_KEYS.indexOf(data.vid));
+    if (kIdx > 0) params.set("k", String(kIdx));
+
+    const preset = VIBE_PRESETS[data.vibe] || VIBE_PRESETS.friend;
+    if (data.msg && data.msg !== preset.msg) params.set("m", data.msg);
+    if (Array.isArray(data.notes)) {
+      data.notes.forEach((n, i) => {
+        if (n && n !== preset.notes[i]) params.set(`n${i + 1}`, n);
+      });
+    }
+    return params.toString();
   }
 
+  function decodeCompact(qs) {
+    try {
+      const p = new URLSearchParams(qs);
+      const vIdx = Number(p.get("v") || 0);
+      const vibe = VIBE_KEYS[vIdx] || "friend";
+      const kIdx = Number(p.get("k") || 0);
+      const vid = VID_KEYS[kIdx] || "naka_mukka";
+      const preset = VIBE_PRESETS[vibe] || VIBE_PRESETS.friend;
+      return {
+        to: (p.get("t") || "friend").trim().slice(0, 24) || "friend",
+        from: (p.get("f") || "Someone special").trim().slice(0, 24) || "Someone special",
+        vibe,
+        vid,
+        msg: (p.get("m") || preset.msg).trim().slice(0, 220),
+        notes: [
+          (p.get("n1") || preset.notes[0]).trim().slice(0, 70),
+          (p.get("n2") || preset.notes[1]).trim().slice(0, 70),
+          (p.get("n3") || preset.notes[2]).trim().slice(0, 70),
+        ],
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  // Legacy base64 UTF-8 decoder so old #w= links keep working
   function decodeWish(hashStr) {
     try {
       const padded = hashStr.replace(/-/g, "+").replace(/_/g, "/");
@@ -163,7 +205,8 @@
 
   function buildShareUrl(data) {
     const url = new URL(window.location.href);
-    url.hash = `w=${encodeWish(data)}`;
+    const shortQuery = encodeWish(data);
+    url.hash = shortQuery || "go";
     return url.toString();
   }
 
@@ -588,12 +631,19 @@
     goToScene("switch");
   });
 
-  // Boot: if URL contains #w=..., open directly into the surprise experience!
+  // Boot: support compact share links (#t=...&f=...&k=1), #go, and legacy #w=... links
   function boot() {
     applyVibeDefaults("friend", true);
-    const hash = window.location.hash;
-    if (hash && hash.startsWith("#w=")) {
-      const decoded = decodeWish(hash.slice(3));
+    const hash = window.location.hash.slice(1);
+    if (hash) {
+      let decoded = null;
+      if (hash.startsWith("w=")) {
+        decoded = decodeWish(hash.slice(2));
+      } else if (hash === "go") {
+        decoded = decodeCompact("");
+      } else if (/^(t|f|v|k|m|n1|n2|n3)=/.test(hash)) {
+        decoded = decodeCompact(hash);
+      }
       if (decoded) {
         wishData = decoded;
         currentVibe = decoded.vibe;
