@@ -62,6 +62,14 @@
     aayi_musibat: "./public/videos/aayi_musibat.mp4",
   };
 
+  function getSmartDefaultYear() {
+    const now = new Date();
+    // Jan 1–31: celebrate current year; Feb 1 onward: default to next year
+    return String(now.getMonth() === 0 ? now.getFullYear() : now.getFullYear() + 1);
+  }
+
+  const DEFAULT_YEAR = getSmartDefaultYear();
+
   // State
   let currentSceneIndex = 0;
   let currentVibe = "friend";
@@ -71,6 +79,7 @@
   let wishData = {
     to: "",
     from: "",
+    year: DEFAULT_YEAR,
     vibe: "friend",
     vid: "naka_mukka",
     msg: VIBE_PRESETS.friend.msg,
@@ -86,7 +95,9 @@
   const setupForm = document.getElementById("setup-form");
   const inputTo = document.getElementById("recipient-name");
   const inputFrom = document.getElementById("sender-name");
+  const inputYear = document.getElementById("wish-year");
   const inputMsg = document.getElementById("main-message");
+  const surpriseYearDigits = document.getElementById("surprise-year-digits");
   const noteInputs = [
     document.getElementById("note-1"),
     document.getElementById("note-2"),
@@ -140,6 +151,7 @@
     const params = new URLSearchParams();
     if (data.to && data.to !== "friend") params.set("t", data.to);
     if (data.from && data.from !== "Someone special") params.set("f", data.from);
+    if (data.year && data.year !== DEFAULT_YEAR) params.set("y", data.year);
 
     const vIdx = Math.max(0, VIBE_KEYS.indexOf(data.vibe));
     if (vIdx > 0) params.set("v", String(vIdx));
@@ -165,9 +177,12 @@
       const kIdx = Number(p.get("k") || 0);
       const vid = VID_KEYS[kIdx] || "naka_mukka";
       const preset = VIBE_PRESETS[vibe] || VIBE_PRESETS.friend;
+      const rawYear = (p.get("y") || DEFAULT_YEAR).replace(/\D/g, "").slice(0, 4);
+      const year = rawYear.length === 4 ? rawYear : DEFAULT_YEAR;
       return {
         to: (p.get("t") || "friend").trim().slice(0, 24) || "friend",
         from: (p.get("f") || "Someone special").trim().slice(0, 24) || "Someone special",
+        year,
         vibe,
         vid,
         msg: (p.get("m") || preset.msg).trim().slice(0, 220),
@@ -250,34 +265,54 @@
     });
   }
 
+  function sanitizeYear(val) {
+    const digits = String(val || "").replace(/\D/g, "").slice(0, 4);
+    return digits.length === 4 ? digits : DEFAULT_YEAR;
+  }
+
   function syncFormToData() {
     const to = inputTo.value.trim();
     const from = inputFrom.value.trim();
+    const year = sanitizeYear(inputYear ? inputYear.value : DEFAULT_YEAR);
     const preset = VIBE_PRESETS[currentVibe] || VIBE_PRESETS.friend;
     wishData = {
       to: to || "friend",
       from: from || "Someone special",
+      year,
       vibe: currentVibe,
       vid: currentVid,
       msg: inputMsg.value.trim() || preset.msg,
       notes: noteInputs.map((inp, i) => inp.value.trim() || preset.notes[i]),
     };
+    document.querySelectorAll("[data-bind='year']").forEach((el) => {
+      el.textContent = year;
+    });
     previewPillTitle.textContent = to ? `Happy New Year, ${to}!` : "Happy New Year!";
     previewPillSub.textContent = from
-      ? `From ${from} · fireworks + cat meme`
-      : "Interactive animations + fireworks finale";
+      ? `From ${from} · ${year} surprise`
+      : `Interactive ${year} animations + fireworks`;
   }
 
   function bindDataToDOM() {
+    const year = wishData.year || DEFAULT_YEAR;
     document.querySelectorAll("[data-bind='to']").forEach((el) => {
       el.textContent = wishData.to;
     });
     document.querySelectorAll("[data-bind='from']").forEach((el) => {
       el.textContent = wishData.from;
     });
+    document.querySelectorAll("[data-bind='year']").forEach((el) => {
+      el.textContent = year;
+    });
     document.querySelectorAll("[data-bind='msg']").forEach((el) => {
       el.textContent = wishData.msg;
     });
+    if (surpriseYearDigits) {
+      surpriseYearDigits.innerHTML = year
+        .split("")
+        .map((d) => `<span>${d}</span>`)
+        .join("");
+    }
   }
 
   function buildProgressDots() {
@@ -486,8 +521,10 @@
     setupView.classList.remove("is-hidden");
     inputTo.value = wishData.to === "friend" ? "" : wishData.to;
     inputFrom.value = wishData.from === "Someone special" ? "" : wishData.from;
+    if (inputYear) inputYear.value = wishData.year || DEFAULT_YEAR;
     inputMsg.value = wishData.msg;
     noteInputs.forEach((inp, i) => (inp.value = wishData.notes[i] || ""));
+    if (inputYear && !inputYear.value) inputYear.value = DEFAULT_YEAR;
     syncFormToData();
   }
 
@@ -499,8 +536,13 @@
         window.SoundFX.playClick();
         enterSetup();
       } else {
-        const label = occ === "birthday" ? "Birthday" : "Anniversary";
-        showToast(occasionToast, `${label} template is coming soon! Try New Year 2027 ✨`);
+        const labels = {
+          birthday: "Birthday",
+          anniversary: "Anniversary",
+          proposal: "Proposal",
+        };
+        const label = labels[occ] || "This";
+        showToast(occasionToast, `${label} template is coming soon! Try New Year ✨`);
       }
     });
   });
@@ -532,7 +574,7 @@
     });
   });
 
-  [inputTo, inputFrom, inputMsg, ...noteInputs].forEach((el) => {
+  [inputTo, inputFrom, inputYear, inputMsg, ...noteInputs].filter(Boolean).forEach((el) => {
     el.addEventListener("input", syncFormToData);
   });
 
@@ -675,7 +717,7 @@
         decoded = decodeWish(hash.slice(2));
       } else if (hash === "go") {
         decoded = decodeCompact("");
-      } else if (/^(t|f|v|k|m|n1|n2|n3)=/.test(hash)) {
+      } else if (/^(t|f|y|v|k|m|n1|n2|n3)=/.test(hash)) {
         decoded = decodeCompact(hash);
       }
       if (decoded) {
@@ -686,6 +728,7 @@
         return;
       }
     }
+    if (inputYear && !inputYear.value) inputYear.value = DEFAULT_YEAR;
     syncFormToData();
   }
 

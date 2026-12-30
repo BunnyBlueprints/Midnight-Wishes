@@ -58,7 +58,7 @@
           <button type="button" class="occasion-card is-live" data-occasion="newyear">
             <span class="occ-badge is-live">Live now</span>
             <span class="occ-icon" aria-hidden="true">🎆</span>
-            <h2>New Year 2027</h2>
+            <h2>New Year</h2>
             <p>Light switch reveal, ribbon letter, interactive wish tree, fireworks &amp; custom video finale.</p>
             <span class="occ-cta">Create New Year wish →</span>
           </button>
@@ -76,6 +76,14 @@
             <span class="occ-icon" aria-hidden="true">💍</span>
             <h2>Anniversary</h2>
             <p>Shared memories timeline, love letter envelope &amp; romantic midnight fireworks.</p>
+            <span class="occ-cta is-muted">Coming soon</span>
+          </button>
+
+          <button type="button" class="occasion-card is-soon" data-occasion="proposal">
+            <span class="occ-badge">Coming soon</span>
+            <span class="occ-icon" aria-hidden="true">💐</span>
+            <h2>Proposal</h2>
+            <p>Interactive reveal, heartfelt letter, playful yes/no moment &amp; celebration finale.</p>
             <span class="occ-cta is-muted">Coming soon</span>
           </button>
         </section>
@@ -118,7 +126,7 @@
         </div>
 
         <div class="setup-hero">
-          <p class="hero-year">2027</p>
+          <p class="hero-year" data-bind="year">2027</p>
           <h1 class="setup-title">Make a little New Year surprise.</h1>
           <p class="setup-subtitle">
             Type their name, tweak the notes if you like, and share a free animated link
@@ -166,6 +174,20 @@
                 autocomplete="off"
               />
             </div>
+          </div>
+
+          <div class="field">
+            <label for="wish-year">Year to celebrate</label>
+            <input
+              id="wish-year"
+              name="year"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]{4}"
+              maxlength="4"
+              placeholder="Enter 4-digit year"
+              autocomplete="off"
+            />
           </div>
 
           <div class="field">
@@ -307,7 +329,7 @@
         </div>
 
         <div class="scene-inner surprise-inner">
-          <div class="surprise-letters" aria-label="Happy New Year">
+          <div class="surprise-letters" id="surprise-year-digits" aria-label="Happy New Year">
             <span>2</span><span>0</span><span>2</span><span>7</span>
           </div>
           <h1 class="surprise-title">
@@ -346,11 +368,11 @@
             <span class="env-ribbon-h"></span>
             <span class="env-ribbon-v"></span>
             <span class="env-bow" aria-hidden="true">🎀</span>
-            <span class="env-label">for <span data-bind="to">you</span> · 2027</span>
+            <span class="env-label">for <span data-bind="to">you</span> · <span data-bind="year">2027</span></span>
           </button>
 
           <div id="spark-reveal" class="spark-reveal letter-card is-hidden">
-            <div class="letter-stamp" aria-hidden="true">✨ 2027</div>
+            <div class="letter-stamp" aria-hidden="true">✨ <span data-bind="year">2027</span></div>
             <p class="reveal-small">make a wish...</p>
             <h2 class="reveal-big">Happy New Year</h2>
             <p class="reveal-note" id="typed-wish-note"></p>
@@ -369,7 +391,7 @@
       <!-- SCENE 3.5: INTERACTIVE PYTHON-GENERATED NEW YEAR WISH TREE -->
       <section class="scene" data-scene="tree" id="scene-tree">
         <div class="scene-inner tree-inner">
-          <p class="scene-eyebrow">A LITTLE WISH FOR 2027</p>
+          <p class="scene-eyebrow">A LITTLE WISH FOR <span data-bind="year">2027</span></p>
           <h2 class="scene-title tree-title">Growing bright for <span data-bind="to">you</span></h2>
 
           <button
@@ -396,7 +418,7 @@
       <!-- SCENE 4: NAME IN LIGHTS + CHEERS TO 2027 -->
       <section class="scene" data-scene="balloons" id="scene-balloons">
         <div class="scene-inner balloons-inner">
-          <p class="scene-eyebrow">CHEERS TO 2027</p>
+          <p class="scene-eyebrow">CHEERS TO <span data-bind="year">2027</span></p>
           <h2 class="scene-title">Your name, <span class="hl-pink">in lights</span></h2>
           <p class="scene-sub">Tap any balloon to bop it · tap the glasses to toast!</p>
 
@@ -410,7 +432,7 @@
               <span class="glass-left">🥂</span>
             </span>
             <span class="cheers-copy">
-              <strong>Cheers to 2027, <span data-bind="to">friend</span>!</strong>
+              <strong>Cheers to <span data-bind="year">2027</span>, <span data-bind="to">friend</span>!</strong>
               <span id="cheers-sub">Tap to clink &amp; send good vibes ✨</span>
             </span>
           </button>
@@ -489,7 +511,7 @@
             ></video>
           </div>
 
-          <h2 class="finale-title">Happy New Year 2027</h2>
+          <h2 class="finale-title">Happy New Year <span data-bind="year">2027</span></h2>
           <p class="finale-from">
             Made by <span data-bind="from">a friend</span>, hoping it made you smile.
           </p>
