@@ -1,0 +1,17 @@
+{
+  "name": "Midnight Wish — Interactive Digital Surprises",
+  "short_name": "Midnight Wish",
+  "description": "Create free, shareable, animated New Year, Birthday, Anniversary & Proposal surprise links with music, interactive moments, and fireworks.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf5ef",
+  "theme_color": "#140c29",
+  "icons": [
+    {
+      "src": "/public/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

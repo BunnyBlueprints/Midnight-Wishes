@@ -1,0 +1,12 @@
+# Midnight Wish
+
+> Free, shareable, interactive digital surprise links for New Year (with Birthday, Anniversary, and Proposal coming soon).
+
+- Live site: https://midnight-wishes-nu.vercel.app/
+- Source code: https://github.com/BunnyBlueprints/Midnight-Wishes
+- Creator: Vikas (https://github.com/BunnyBlueprints)
+
+## Key Features
+- No sign-up and no backend database required: greeting parameters are encoded directly in a compact URL hash (`#t=...&f=...&y=...&k=...`).
+- Interactive New Year experience: light switch reveal, 4-digit year banner, ribbon-tied envelope with typewriter note, interactive Wish Tree, foil name balloons & Cheers toast, 3 poppable wish balloons, singing cat meme card, and fireworks finale with selectable video + audio.
+- Recipient mode: shared links hide Edit, Make your own, and Share controls so recipients can only enjoy and replay the surprise.
