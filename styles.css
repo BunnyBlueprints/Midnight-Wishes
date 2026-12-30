@@ -1747,3 +1747,50 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ============================================================
+   DEVELOPER SIGNATURE
+============================================================ */
+.dev-signature {
+  margin-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+}
+
+.dev-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.dev-link:hover {
+  color: var(--ink-dark);
+  background: rgba(31, 23, 42, 0.06);
+  transform: translateY(-1px);
+}
+
+.dev-signature-dark {
+  margin-top: 0.35rem;
+}
+
+.dev-signature-dark .dev-link {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.dev-signature-dark .dev-link:hover {
+  color: var(--accent-gold);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gh-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
