@@ -78,6 +78,9 @@
   };
 
   // DOM refs
+  const occasionView = document.getElementById("occasion-view");
+  const occasionToast = document.getElementById("occasion-toast");
+  const btnBackOccasions = document.getElementById("btn-back-occasions");
   const setupView = document.getElementById("setup-view");
   const experienceView = document.getElementById("experience-view");
   const setupForm = document.getElementById("setup-form");
@@ -461,14 +464,24 @@
     bindDataToDOM();
     resetInteractiveScenes();
     buildProgressDots();
+    if (occasionView) occasionView.classList.add("is-hidden");
     setupView.classList.add("is-hidden");
     experienceView.classList.remove("is-hidden");
     goToScene(startScene);
   }
 
+  function enterOccasions() {
+    fx.setMode("idle");
+    window.SoundFX.stopMusic();
+    experienceView.classList.add("is-hidden");
+    setupView.classList.add("is-hidden");
+    if (occasionView) occasionView.classList.remove("is-hidden");
+  }
+
   function enterSetup() {
     fx.setMode("idle");
     window.SoundFX.stopMusic();
+    if (occasionView) occasionView.classList.add("is-hidden");
     experienceView.classList.add("is-hidden");
     setupView.classList.remove("is-hidden");
     inputTo.value = wishData.to === "friend" ? "" : wishData.to;
@@ -476,6 +489,27 @@
     inputMsg.value = wishData.msg;
     noteInputs.forEach((inp, i) => (inp.value = wishData.notes[i] || ""));
     syncFormToData();
+  }
+
+  // Event listeners — Occasion picker
+  document.querySelectorAll(".occasion-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const occ = card.dataset.occasion;
+      if (occ === "newyear") {
+        window.SoundFX.playClick();
+        enterSetup();
+      } else {
+        const label = occ === "birthday" ? "Birthday" : "Anniversary";
+        showToast(occasionToast, `${label} template is coming soon! Try New Year 2027 ✨`);
+      }
+    });
+  });
+
+  if (btnBackOccasions) {
+    btnBackOccasions.addEventListener("click", () => {
+      window.SoundFX.playClick();
+      enterOccasions();
+    });
   }
 
   // Event listeners — Setup
