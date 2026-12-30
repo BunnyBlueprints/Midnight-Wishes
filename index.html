@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Midnight Wish — Free New Year 2027 Surprise</title>
+    <meta
+      name="description"
+      content="Create a free, shareable, animated New Year 2027 greeting with interactive surprises, fireworks, and a cat meme wishing them by name."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- =========================================================
+         SETUP STUDIO (shown when creating/editing a wish)
+    ========================================================== -->
+    <main id="setup-view" class="setup-view" aria-label="Create your New Year surprise">
+      <aside class="setup-left">
+        <div class="brand-mark">
+          <span class="spark-dot" aria-hidden="true">✦</span>
+          <span>Midnight Wish</span>
+        </div>
+
+        <div class="setup-hero">
+          <p class="hero-year">2027</p>
+          <h1 class="setup-title">Make a little New Year surprise.</h1>
+          <p class="setup-subtitle">
+            Type their name, tweak the notes if you like, and share a free animated link
+            with fireworks and a very serious cat meme.
+          </p>
+          <div class="free-badge">100% free · No sign-up · Works on phones</div>
+        </div>
+
+        <div class="setup-preview-pill">
+          <img
+            src="./public/happy-newyear-cat.gif"
+            alt="Happy dancing cat meme"
+            class="pill-cat"
+          />
+          <div>
+            <p class="pill-title" id="preview-pill-title">Happy New Year!</p>
+            <p class="pill-sub" id="preview-pill-sub">Music + wish tree + fireworks + cat memes</p>
+          </div>
+        </div>
+      </aside>
+
+      <section class="setup-right">
+        <form id="setup-form" class="setup-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="recipient-name">Their name</label>
+              <input
+                id="recipient-name"
+                name="to"
+                type="text"
+                maxlength="24"
+                placeholder="Enter their name"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="field">
+              <label for="sender-name">Your name</label>
+              <input
+                id="sender-name"
+                name="from"
+                type="text"
+                maxlength="24"
+                placeholder="Enter your name"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Who are they to you?</span>
+            <div class="vibe-chips" role="radiogroup" aria-label="Relationship vibe">
+              <button type="button" class="vibe-chip is-active" data-vibe="friend">Best friend</button>
+              <button type="button" class="vibe-chip" data-vibe="crush">Crush</button>
+              <button type="button" class="vibe-chip" data-vibe="partner">Partner</button>
+              <button type="button" class="vibe-chip" data-vibe="family">Family</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Pick the finale video</span>
+            <div class="video-picker" role="radiogroup" aria-label="Finale video selection">
+              <button type="button" class="video-option is-active" data-vid="naka_mukka">
+                <img src="./public/videos/naka_mukka.jpg" alt="Naka Mukka video thumbnail" class="video-thumb" />
+                <span class="video-name">Naka Mukka</span>
+              </button>
+              <button type="button" class="video-option" data-vid="kha_k_murga">
+                <img src="./public/videos/kha_k_murga.jpg" alt="Kha K Murga video thumbnail" class="video-thumb" />
+                <span class="video-name">Kha K Murga</span>
+              </button>
+              <button type="button" class="video-option" data-vid="are_kas_k">
+                <img src="./public/videos/are_kas_k.jpg" alt="Are Kas K video thumbnail" class="video-thumb" />
+                <span class="video-name">Are Kas K</span>
+              </button>
+              <button type="button" class="video-option" data-vid="aayi_musibat">
+                <img src="./public/videos/aayi_musibat.jpg" alt="Aayi Musibat video thumbnail" class="video-thumb" />
+                <span class="video-name">Aayi Musibat</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="main-message">Short New Year note <span class="optional">(optional)</span></label>
+            <textarea
+              id="main-message"
+              name="msg"
+              rows="3"
+              maxlength="220"
+              placeholder="Here's to brighter mornings, louder laughs, and everything you're chasing in 2027."
+            ></textarea>
+          </div>
+
+          <details class="optional-drawer">
+            <summary>Customize the 3 poppable balloon notes</summary>
+            <div class="balloon-inputs">
+              <input id="note-1" type="text" maxlength="70" placeholder="Balloon 1 wish" />
+              <input id="note-2" type="text" maxlength="70" placeholder="Balloon 2 wish" />
+              <input id="note-3" type="text" maxlength="70" placeholder="Balloon 3 wish" />
+            </div>
+          </details>
+
+          <div class="setup-actions">
+            <button type="submit" class="btn btn-primary" id="btn-preview">
+              Preview surprise →
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-copy-setup">
+              Copy share link
+            </button>
+          </div>
+          <p id="setup-toast" class="toast" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         EXPERIENCE STAGE (full-screen interactive journey)
+    ========================================================== -->
+    <div id="experience-view" class="experience-view is-hidden" aria-live="polite">
+      <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+      <header class="stage-topbar">
+        <span class="topbar-spacer" aria-hidden="true"></span>
+
+        <nav class="progress-dots" id="progress-dots" aria-label="Surprise progress"></nav>
+
+        <button type="button" id="btn-sound" class="icon-pill sound-pill" aria-label="Toggle sound" aria-pressed="true">
+          <span id="sound-icon" aria-hidden="true">🔊</span>
+          <span class="sound-label" id="sound-label">Music On</span>
+        </button>
+      </header>
+
+      <!-- SCENE 1: LIGHT SWITCH -->
+      <section class="scene is-active" data-scene="switch" id="scene-switch">
+        <div class="scene-inner switch-inner">
+          <p class="switch-eyebrow">psst... <span data-bind="to">friend</span>, hit the lights</p>
+          <p class="switch-hint">Tap the switch</p>
+
+          <button
+            type="button"
+            id="light-switch"
+            class="light-switch"
+            aria-label="Turn on the New Year lights"
+            aria-pressed="false"
+          >
+            <span class="switch-plate">
+              <span class="switch-screw top"></span>
+              <span class="switch-slot">
+                <span class="switch-toggle"></span>
+              </span>
+              <span class="switch-screw bottom"></span>
+            </span>
+            <span class="pointer-hand" aria-hidden="true">👆</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 2: SURPRISE REVEAL -->
+      <section class="scene" data-scene="surprise" id="scene-surprise">
+        <div class="bunting" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span>
+        </div>
+        <div class="floating-balloons-bg" aria-hidden="true">
+          <i class="bg-bal b1"></i>
+          <i class="bg-bal b2"></i>
+          <i class="bg-bal b3"></i>
+          <i class="bg-bal b4"></i>
+        </div>
+
+        <div class="scene-inner surprise-inner">
+          <div class="surprise-letters" aria-label="Happy New Year">
+            <span>2</span><span>0</span><span>2</span><span>7</span>
+          </div>
+          <h1 class="surprise-title">
+            Happy New Year, <span data-bind="to">friend</span>!
+          </h1>
+          <p class="surprise-sub">
+            <span data-bind="from">Someone special</span> made you a little something. Act surprised.
+          </p>
+          <button type="button" class="btn btn-accent next-btn" data-next="spark">
+            Take a peek →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 3: CUTE RIBBON WISH ENVELOPE -->
+      <section class="scene" data-scene="spark" id="scene-spark">
+        <div class="scene-inner spark-inner">
+          <p class="scene-eyebrow">a little midnight letter, for you</p>
+
+          <button
+            type="button"
+            id="spark-target"
+            class="wish-envelope"
+            aria-label="Tap the bow to open your New Year letter"
+          >
+            <span class="env-sparkles" aria-hidden="true">
+              <i>✦</i><i>✧</i><i>♥</i><i>✦</i>
+            </span>
+            <span class="env-back"></span>
+            <span class="env-card-peek">
+              <span class="peek-line"></span>
+              <span class="peek-line short"></span>
+            </span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-ribbon-h"></span>
+            <span class="env-ribbon-v"></span>
+            <span class="env-bow" aria-hidden="true">🎀</span>
+            <span class="env-label">for <span data-bind="to">you</span> · 2027</span>
+          </button>
+
+          <div id="spark-reveal" class="spark-reveal letter-card is-hidden">
+            <div class="letter-stamp" aria-hidden="true">✨ 2027</div>
+            <p class="reveal-small">make a wish...</p>
+            <h2 class="reveal-big">Happy New Year</h2>
+            <p class="reveal-note" id="typed-wish-note"></p>
+            <p class="letter-signoff">— <span data-bind="from">Someone special</span></p>
+            <button type="button" class="btn btn-primary next-btn" data-next="tree">
+              See your wish tree →
+            </button>
+          </div>
+
+          <button type="button" id="btn-launch-spark" class="spark-hint-btn">
+            🎀 Tap the bow to unwrap your note
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 3.5: INTERACTIVE PYTHON-GENERATED NEW YEAR WISH TREE -->
+      <section class="scene" data-scene="tree" id="scene-tree">
+        <div class="scene-inner tree-inner">
+          <p class="scene-eyebrow">A LITTLE WISH FOR 2027</p>
+          <h2 class="scene-title tree-title">Growing bright for <span data-bind="to">you</span></h2>
+
+          <button
+            type="button"
+            id="interactive-tree"
+            class="tree-frame tree-btn"
+            aria-label="Tap the wish tree to light up New Year wishes"
+          >
+            <img
+              src="./public/newyear-tree.svg"
+              alt="Glowing New Year 2027 Wish Tree"
+              class="tree-img"
+            />
+            <span class="tree-wishes" id="tree-wishes" aria-live="polite"></span>
+          </button>
+
+          <p class="tree-caption" id="tree-counter">Tap the tree to shake sparkles &amp; light up wishes (0/5)</p>
+          <button type="button" class="btn btn-gold next-btn" data-next="balloons">
+            Next surprise →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 4: NAME IN LIGHTS + CHEERS TO 2027 -->
+      <section class="scene" data-scene="balloons" id="scene-balloons">
+        <div class="scene-inner balloons-inner">
+          <p class="scene-eyebrow">CHEERS TO 2027</p>
+          <h2 class="scene-title">Your name, <span class="hl-pink">in lights</span></h2>
+          <p class="scene-sub">Tap any balloon to bop it · tap the glasses to toast!</p>
+
+          <div class="balloons-stage">
+            <div id="foil-balloon-cluster" class="foil-cluster" aria-label="Name balloons"></div>
+            <div class="ribbon-knot" aria-hidden="true"></div>
+          </div>
+
+          <button type="button" id="btn-cheers" class="cheers-card" aria-label="Clink glasses for a New Year toast">
+            <span class="cheers-glasses" aria-hidden="true">
+              <span class="glass-left">🥂</span>
+            </span>
+            <span class="cheers-copy">
+              <strong>Cheers to 2027, <span data-bind="to">friend</span>!</strong>
+              <span id="cheers-sub">Tap to clink &amp; send good vibes ✨</span>
+            </span>
+          </button>
+
+          <button type="button" class="btn btn-accent next-btn" data-next="notes">
+            Continue →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 5: POP 3 BALLOONS FOR WISHES -->
+      <section class="scene" data-scene="notes" id="scene-notes">
+        <div class="scene-inner notes-inner">
+          <p class="scene-eyebrow">POP TO READ</p>
+          <h2 class="scene-title">Three wishes for <span data-bind="to">you</span></h2>
+          <p class="scene-sub" id="notes-counter">Tap a balloon to reveal what's inside (0/3)</p>
+
+          <div class="wish-balloons" id="wish-balloons"></div>
+
+          <button type="button" class="btn btn-primary next-btn" data-next="squad" id="btn-after-notes">
+            One more thing →
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 6: SINGING CAT MEME CARD -->
+      <section class="scene" data-scene="squad" id="scene-squad">
+        <div class="scene-inner squad-inner">
+          <div class="squad-card">
+            <div class="card-bunting" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="meme-video-wrap">
+              <div class="meme-top-banner">♪ SINGING HAPPY NEW YEAR ♪</div>
+              <img
+                src="./public/catjam-newyear.gif"
+                alt="Cat jamming and singing Happy New Year"
+                class="squad-photo"
+                id="squad-photo"
+              />
+              <div class="meme-notes" aria-hidden="true">
+                <span>♪</span><span>♫</span><span>♪</span>
+              </div>
+            </div>
+            <div class="squad-caption">
+              <p>Singing just for you:</p>
+              <strong>Happy New Year, <span data-bind="to">friend</span>!</strong>
+              <button type="button" id="btn-replay-cat" class="replay-cat-chip">🔊 Replay song</button>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-gold next-btn" data-next="finale">
+            Light the fireworks ✨
+          </button>
+        </div>
+      </section>
+
+      <!-- SCENE 7: FIREWORKS FINALE + CAT MEME HERO -->
+      <section class="scene" data-scene="finale" id="scene-finale">
+        <div class="skyline" aria-hidden="true"></div>
+
+        <div class="scene-inner finale-inner">
+          <div class="firework-name-spacer" id="firework-name-spacer">
+            <span class="sr-only" data-bind="to">friend</span>
+          </div>
+
+          <div class="cat-hero-wrap meme-hero-wrap">
+            <div class="cat-aura" aria-hidden="true"></div>
+            <video
+              id="bestfriend-video"
+              class="cat-hero-img meme-hero-gif"
+              src="./public/videos/naka_mukka.mp4"
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+          </div>
+
+          <h2 class="finale-title">Happy New Year 2027</h2>
+          <p class="finale-from">
+            Made by <span data-bind="from">a friend</span>, hoping it made you smile.
+          </p>
+
+          <div class="finale-actions">
+            <button type="button" class="btn btn-accent" id="btn-share-finale">
+              Send it to <span data-bind="to">them</span> 🎁
+            </button>
+            <div class="finale-links">
+              <button type="button" class="text-btn" id="btn-replay">Watch it again</button>
+            </div>
+          </div>
+          <p id="finale-toast" class="toast toast-dark" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+
+    <script src="./audio.js"></script>
+    <script src="./fx.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
