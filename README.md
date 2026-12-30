@@ -1,4 +1,4 @@
-# HNY-Wishesh (Midnight Wish)
+# Midnight-Wishesh
 
 A free, zero-backend, shareable New Year 2027 surprise greeting web app.
 
